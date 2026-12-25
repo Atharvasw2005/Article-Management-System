@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v2")
 public class DemoController {
 
     @GetMapping("/hello")
@@ -17,6 +17,11 @@ public class DemoController {
     @GetMapping("/hi")
     public String hi() {
         return "Hi World";
+    }
+
+    @GetMapping("/no")
+    public String no() {
+        return "No World";
     }
 
 

@@ -9,11 +9,13 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.List;
 
 @Configuration
 public class JwtFilter extends OncePerRequestFilter {
@@ -32,7 +34,11 @@ public class JwtFilter extends OncePerRequestFilter {
                        Claims claim = jwtService.verifyTokenAndExtractAllClaim(token);
                        if (!jwtService.isTokenExpired(token)) {
                            UsernamePasswordAuthenticationToken authToken
-                                   = new UsernamePasswordAuthenticationToken(claim.getSubject(),null,null);
+                                   = new UsernamePasswordAuthenticationToken(claim.getSubject(),null,List.of(
+                                   new SimpleGrantedAuthority(
+                                           "ROLE_" + claim.get("roles", String.class)
+                                   )));
+                           System.out.println(authToken);
 
                            authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 

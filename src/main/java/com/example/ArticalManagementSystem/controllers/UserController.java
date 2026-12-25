@@ -6,6 +6,7 @@ import com.example.ArticalManagementSystem.config.SecurityConfig;
 import com.example.ArticalManagementSystem.dtos.request.AuthRequest;
 import com.example.ArticalManagementSystem.dtos.request.UserDto;
 
+import com.example.ArticalManagementSystem.entities.Roles;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -38,7 +39,16 @@ public class UserController {
          ));
 
          if(authentication.isAuthenticated()) {
-            return jwtService.generateToken(authRequest.username());
+             String role = authentication.getAuthorities()
+                     .iterator()
+                     .next()
+                     .getAuthority()
+                     .replaceFirst("^ROLE_", "");
+
+             return jwtService.generateToken(
+                     authRequest.username(),
+                     role
+             );
          }
          return null;
     }

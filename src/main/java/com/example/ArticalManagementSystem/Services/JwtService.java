@@ -1,5 +1,6 @@
 package com.example.ArticalManagementSystem.Services;
 
+import com.example.ArticalManagementSystem.entities.Roles;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -16,12 +17,13 @@ public class JwtService {
 
     public static final String secret = "MySecretketisthis904963166615032005";
 
-    public String generateToken(String username){
+    public String generateToken(String username, String role) {
         return Jwts.builder()
                 .subject(username)
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + 1000*60*30))
                 .signWith(getSecretKey())
+                .claim("roles", role)
                 .compact();
     }
 

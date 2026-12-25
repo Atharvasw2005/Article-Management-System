@@ -7,4 +7,6 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<UserEntity,Long> {
     Optional<UserEntity> findByUsernameAndEnabled(String username, Boolean enabled);
+    Optional<UserEntity> findByEmail(String email);
+    Optional<UserEntity> findByGoogleId(String googleId);
 }
